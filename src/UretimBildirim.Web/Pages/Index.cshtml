@@ -1,0 +1,51 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Operasyon Bildirimleri";
+}
+
+<h1>Üretim Operasyon Bildirimleri</h1>
+<p class="aciklama">
+    Operatörün girdiği kayıtlar (Tablo 1), fabrikanın standart duruşlarına (Tablo 2) göre
+    otomatik düzeltilir. Butona basınca Tablo 3 hesaplanır.
+</p>
+
+<div class="yan-yana">
+    <section>
+        <h2>Tablo 1) Mevcut kayıtlı veriler</h2>
+        <partial name="_KayitTablosu" model="Model.Kayitlar" />
+    </section>
+
+    <section>
+        <h2>Tablo 2) Standart duruşlar</h2>
+        <table>
+            <thead><tr><th>Başlangıç</th><th>Bitiş</th><th>Duruş Nedeni</th></tr></thead>
+            <tbody>
+                @foreach (var d in Model.StandartDuruslar)
+                {
+                    <tr>
+                        <td>@d.Baslangic.ToString("HH:mm")</td>
+                        <td>@d.Bitis.ToString("HH:mm")</td>
+                        <td>@d.DurusNedeni</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+</div>
+
+<form method="post">
+    <button type="submit">Tablo 3'ü Oluştur</button>
+</form>
+
+@if (Model.Sonuc is not null)
+{
+    <section>
+        <h2>Tablo 3) Üretim operasyon bildirimleri</h2>
+        <partial name="_KayitTablosu" model="Model.Sonuc" />
+        <p class="ozet">
+            Toplam üretim: <strong>@Model.Sonuc.Where(k => k.Statu == Statu.URETIM).Sum(k => k.ToplamSureSaat).ToString("0.00") saat</strong>
+            · Toplam duruş: <strong>@Model.Sonuc.Where(k => k.Statu == Statu.DURUS).Sum(k => k.ToplamSureSaat).ToString("0.00") saat</strong>
+        </p>
+    </section>
+}

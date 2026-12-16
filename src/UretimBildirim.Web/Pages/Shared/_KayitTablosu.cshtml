@@ -1,0 +1,23 @@
+@model IEnumerable<OperasyonKaydi>
+<table>
+    <thead>
+        <tr>
+            <th>Kayıt No</th><th>Başlangıç</th><th>Bitiş</th>
+            <th>Toplam Süre (Saat)</th><th>Statü</th><th>Duruş Nedeni</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var k in Model)
+        {
+            var sure = k.Bitis - k.Baslangic;
+            <tr class="@(k.Statu == Statu.DURUS ? "durus" : "")">
+                <td>@k.KayitNo</td>
+                <td>@k.Baslangic.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@k.Bitis.ToString("dd.MM.yyyy HH:mm")</td>
+                <td class="sayi">@($"{(int)sure.TotalHours:00}:{sure.Minutes:00}")</td>
+                <td>@(k.Statu == Statu.DURUS ? "DURUŞ" : "URETIM")</td>
+                <td>@k.DurusNedeni</td>
+            </tr>
+        }
+    </tbody>
+</table>
